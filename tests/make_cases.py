@@ -190,6 +190,10 @@ case('4.2.5-trailing-ok', 'compress', bash('\n'.join('test_case_%d ... ok' % i f
 # ---------- 4.2.6 long lines ----------
 case('4.2.6-long-line', 'compress', bash('head\n' + 'a' * 3000 + '\u00e9' * 1000 + 'b' * 3000 + '\ntail'))
 case('4.2.6-long-lines-many', 'compress', bash('\n'.join(('%d:' % i) + 'x' * 5000 for i in range(3))))
+# The line cut saves the full text, says so once, and never saves a credential.
+case('4.2.6-long-line-credential', 'compress', bash('head\n' + 'a' * 6000 + '\ntoken ghp_' + 'x' * 36 + '\ntail'))
+case('4.2.6-long-line-spill-off', 'compress', bash('head\n' + 'a' * 6000 + '\ntail'), env={'SKINFLINT_SPILL': '0'})
+case('4.2.6-long-line-in-cut', 'compress', bash('y' * 6000 + '\n' + lines(400)))
 # ---------- 4.2.7 cut by lines, 4.3 rescue ----------
 case('4.2.7-plain', 'compress', bash(lines(3000)))
 case('4.2.7-errors', 'compress', bash(lines(500) + '\nERROR: disk full\n' + lines(300) + '\nfatal: bad object abc\nnext line\n' + lines(400)))
