@@ -194,6 +194,8 @@ case('4.2.6-long-lines-many', 'compress', bash('\n'.join(('%d:' % i) + 'x' * 500
 case('4.2.6-long-line-credential', 'compress', bash('head\n' + 'a' * 6000 + '\ntoken ghp_' + 'x' * 36 + '\ntail'))
 case('4.2.6-long-line-spill-off', 'compress', bash('head\n' + 'a' * 6000 + '\ntail'), env={'SKINFLINT_SPILL': '0'})
 case('4.2.6-long-line-in-cut', 'compress', bash('y' * 6000 + '\n' + lines(400)))
+case('4.2.6-long-line-mcp', 'compress', {'session_id': 's1', 'tool_name': 'mcp__srv__fetch', 'tool_use_id': 't',
+                                          'tool_response': [{'type': 'text', 'text': '{"page":"' + 'n' * 6000 + '"}'}]})
 # ---------- 4.2.7 cut by lines, 4.3 rescue ----------
 case('4.2.7-plain', 'compress', bash(lines(3000)))
 case('4.2.7-errors', 'compress', bash(lines(500) + '\nERROR: disk full\n' + lines(300) + '\nfatal: bad object abc\nnext line\n' + lines(400)))
