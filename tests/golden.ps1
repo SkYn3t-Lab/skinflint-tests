@@ -13,11 +13,10 @@ if (-not $plugin) { $plugin = Join-Path $PSScriptRoot '..\..\skinflint' }
 $root = (Resolve-Path $plugin).Path
 $l1 = [Text.Encoding]::GetEncoding(28591)
 
-# The exe name in run.ps1 must match the source (tools/stamp.sh keeps them in step).
+# The exe name in run.ps1 must carry the plugin version (tools/stamp.sh keeps them in step).
 $src = Join-Path $root 'hooks\win\skinflint.cs'
-$sha = [Security.Cryptography.SHA256]::Create()
-$id = ([BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($src))) -replace '-', '').Substring(0, 12).ToLowerInvariant()
-if (-not ([IO.File]::ReadAllText((Join-Path $root 'hooks\win\run.ps1'))).Contains("skinflint-$id.exe")) {
+$ver = (Get-Content -Raw (Join-Path $root '.claude-plugin\plugin.json') | ConvertFrom-Json).version
+if (-not ([IO.File]::ReadAllText((Join-Path $root 'hooks\win\run.ps1'))).Contains("skinflint-$ver.exe")) {
   Write-Output 'build stamp is stale: run sh tools/stamp.sh'
   exit 1
 }
